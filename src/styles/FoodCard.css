@@ -1,0 +1,194 @@
+/* ============================================
+   FoodCard.css
+   ============================================ */
+
+.food-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hover effect: card lifts up and the shadow grows */
+.food-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ----- Image ----- */
+.food-card-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: var(--gray-bg);
+}
+
+.food-card-image a {
+  display: block;
+  height: 100%;
+}
+
+.food-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crop the image to fill the box without stretching */
+  transition: transform 0.5s ease;
+}
+
+/* Zoom the picture slightly when the card is hovered */
+.food-card:hover .food-card-image img {
+  transform: scale(1.1);
+}
+
+/* Veg / Non-veg label (top-left) */
+.diet-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 50px;
+  color: var(--white);
+}
+
+.diet-tag.veg {
+  background: var(--success);
+}
+
+.diet-tag.non-veg {
+  background: var(--danger);
+}
+
+/* Heart button (top-right) */
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.fav-btn:hover {
+  transform: scale(1.15);
+}
+
+.fav-btn.active {
+  background: #ffe9ea;
+}
+
+/* ----- Body ----- */
+.food-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.food-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.food-card-category {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--orange);
+  background: var(--orange-light);
+  padding: 2px 10px;
+  border-radius: 50px;
+}
+
+.food-card-rating {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.food-card-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: var(--transition);
+}
+
+.food-card-name:hover {
+  color: var(--orange);
+}
+
+/* margin-top: auto pushes the price row to the bottom,
+   so all cards in a row line up even if names wrap to 2 lines */
+.food-card-bottom {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.food-card-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.add-btn {
+  padding: 8px 18px;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 50px;
+  transition: var(--transition);
+}
+
+.add-btn:hover {
+  background: var(--orange-dark);
+  transform: scale(1.06);
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
+
+/* A reusable responsive grid for food cards.
+   auto-fill + minmax = as many 250px+ columns as fit the screen. */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 480px) {
+  .food-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .food-card-image {
+    height: 130px;
+  }
+  .food-card-body {
+    padding: 12px;
+  }
+  .food-card-name {
+    font-size: 0.9rem;
+  }
+  .food-card-price {
+    font-size: 1.05rem;
+  }
+  .add-btn {
+    padding: 6px 12px;
+  }
+}

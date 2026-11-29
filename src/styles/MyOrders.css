@@ -1,0 +1,300 @@
+/* ============================================
+   MyOrders.css
+   ============================================ */
+
+.orders-page {
+  padding: 36px 0 60px;
+}
+
+.orders-header {
+  margin-bottom: 28px;
+}
+
+.orders-header h1 {
+  font-size: 2rem;
+}
+
+.orders-header h1 span {
+  color: var(--orange);
+}
+
+.orders-header p {
+  color: var(--gray-text);
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ----- Order card ----- */
+.order-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.order-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* The whole header is one big button */
+.order-summary {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: none;
+  text-align: left;
+  color: var(--dark);
+}
+
+.order-summary-main h3 {
+  font-size: 1.05rem;
+  word-break: break-all;
+}
+
+.order-date {
+  font-size: 0.85rem;
+  color: var(--gray-text);
+}
+
+.order-summary-side {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.order-summary-side strong {
+  font-size: 1.15rem;
+}
+
+.order-arrow {
+  font-size: 0.8rem;
+  color: var(--gray-text);
+  transition: transform 0.3s ease;
+}
+
+.order-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* ----- Status badges ----- */
+.status-badge {
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.status-placed {
+  background: #e8f0fe;
+  color: #2f5fd0;
+}
+
+.status-preparing {
+  background: #fff4d6;
+  color: #b07a00;
+}
+
+.status-out-for-delivery {
+  background: var(--orange-light);
+  color: var(--orange-dark);
+}
+
+.status-delivered {
+  background: #e6f6ed;
+  color: var(--success);
+}
+
+/* ----- Expanded details ----- */
+.order-details {
+  padding: 4px 24px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.order-details h4 {
+  margin: 22px 0 12px;
+  font-size: 1rem;
+}
+
+/* ----- Status tracker ----- */
+.status-tracker {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.tracker-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--gray-text);
+}
+
+/* The line that joins one dot to the next */
+.tracker-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.tracker-step.done:not(:last-child)::after {
+  background: var(--orange);
+}
+
+.tracker-dot {
+  position: relative;
+  z-index: 1; /* sits above the line */
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+  color: var(--gray-text);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 50%;
+}
+
+.tracker-step.done {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.tracker-step.done .tracker-dot {
+  background: var(--orange);
+  color: var(--white);
+}
+
+/* ----- Items ----- */
+.order-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.order-item img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.order-item h5 {
+  font-size: 0.95rem;
+}
+
+.order-item span {
+  font-size: 0.82rem;
+  color: var(--gray-text);
+}
+
+/* ----- Totals ----- */
+.order-totals {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--gray-bg);
+  border-radius: 12px;
+}
+
+.order-totals div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  color: var(--gray-text);
+}
+
+.order-totals .order-grand {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--border);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--dark);
+}
+
+/* ----- Delivery and payment ----- */
+.order-info-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.order-info-grid p {
+  font-size: 0.9rem;
+  color: var(--gray-text);
+}
+
+/* ----- Empty / login state ----- */
+.orders-empty {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 60px 30px;
+  text-align: center;
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.orders-empty-icon {
+  font-size: 5rem;
+  margin-bottom: 10px;
+}
+
+.orders-empty h2 {
+  margin-bottom: 6px;
+}
+
+.orders-empty p {
+  color: var(--gray-text);
+  margin-bottom: 24px;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 600px) {
+  .order-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .order-summary-side {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .order-details {
+    padding: 4px 16px 20px;
+  }
+
+  .tracker-step {
+    font-size: 0.68rem;
+  }
+
+  .order-info-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

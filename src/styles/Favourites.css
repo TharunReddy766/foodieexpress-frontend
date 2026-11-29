@@ -1,0 +1,48 @@
+/* ============================================
+   Favourites.css
+   ============================================ */
+
+.fav-page {
+  padding: 36px 0 60px;
+}
+
+.fav-header {
+  margin-bottom: 28px;
+}
+
+.fav-header h1 {
+  font-size: 2rem;
+}
+
+.fav-header h1 span {
+  color: var(--orange);
+}
+
+.fav-header p {
+  color: var(--gray-text);
+}
+
+/* ----- Empty state ----- */
+.fav-empty {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 60px 30px;
+  text-align: center;
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.fav-empty-icon {
+  font-size: 5rem;
+  margin-bottom: 10px;
+}
+
+.fav-empty h2 {
+  margin-bottom: 6px;
+}
+
+.fav-empty p {
+  color: var(--gray-text);
+  margin-bottom: 24px;
+}

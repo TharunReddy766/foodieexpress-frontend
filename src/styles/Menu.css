@@ -1,0 +1,200 @@
+/* ============================================
+   Menu.css
+   ============================================ */
+
+/* ----- Page header banner ----- */
+.menu-header {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 50px 0;
+}
+
+.menu-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 6px;
+}
+
+.menu-header h1 span {
+  color: var(--orange);
+}
+
+.menu-header p {
+  color: #c9c9d4;
+}
+
+.menu-content {
+  padding-top: 32px;
+  padding-bottom: 60px;
+}
+
+/* ----- Search + sort row ----- */
+.menu-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.menu-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  transition: var(--transition);
+}
+
+.menu-search:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(255, 107, 26, 0.12);
+}
+
+.menu-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+}
+
+.menu-search-clear {
+  background: none;
+  color: var(--gray-text);
+  font-size: 0.95rem;
+}
+
+.menu-search-clear:hover {
+  color: var(--danger);
+}
+
+.menu-sort {
+  padding: 12px 18px;
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--dark);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.menu-sort:focus,
+.menu-sort:hover {
+  border-color: var(--orange);
+}
+
+/* ----- Category filter buttons ----- */
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  padding: 9px 20px;
+  background: var(--white);
+  color: var(--dark-soft);
+  font-weight: 500;
+  font-size: 0.92rem;
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* The selected category */
+.filter-btn.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+  box-shadow: 0 6px 14px rgba(255, 107, 26, 0.3);
+}
+
+/* ----- Results bar ----- */
+.menu-results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: var(--gray-text);
+  font-size: 0.92rem;
+}
+
+.menu-results-bar strong {
+  color: var(--dark);
+}
+
+.clear-link {
+  background: none;
+  color: var(--orange);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.clear-link:hover {
+  text-decoration: underline;
+}
+
+/* ----- Empty state ----- */
+.menu-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.menu-empty-icon {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.menu-empty h3 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.menu-empty p {
+  color: var(--gray-text);
+  margin-bottom: 22px;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 700px) {
+  .menu-controls {
+    flex-direction: column;
+  }
+
+  .menu-header {
+    padding: 36px 0;
+  }
+
+  .menu-header h1 {
+    font-size: 1.9rem;
+  }
+
+  /* Category buttons scroll sideways on small screens
+     instead of wrapping into many rows */
+  .category-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}

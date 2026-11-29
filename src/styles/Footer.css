@@ -1,0 +1,89 @@
+/* ============================================
+   Footer.css
+   ============================================ */
+
+.footer {
+  background: var(--dark);
+  color: #c9c9d4;
+  margin-top: 40px;
+}
+
+/* 4 equal columns on desktop */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+  gap: 40px;
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+
+.footer-logo {
+  color: var(--white);
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.footer-logo span {
+  color: var(--orange);
+}
+
+.footer-col p {
+  font-size: 0.9rem;
+}
+
+.footer-col h4 {
+  color: var(--white);
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+/* Small orange line under each heading */
+.footer-col h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 3px;
+}
+
+.footer-col li {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.footer-col a {
+  transition: var(--transition);
+}
+
+.footer-col a:hover {
+  color: var(--orange);
+  padding-left: 6px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 40px;
+  }
+}

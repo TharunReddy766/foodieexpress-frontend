@@ -1,0 +1,74 @@
+/* ============================================
+   Toast.css
+   ============================================ */
+
+/* Fixed = stays in place even when the page scrolls.
+   z-index keeps toasts above everything else. */
+.toast-container {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+  max-width: 340px;
+  padding: 14px 16px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  border-left: 5px solid var(--orange);
+  animation: toast-slide-in 0.35s ease;
+}
+
+.toast-success { border-left-color: var(--success); }
+.toast-error   { border-left-color: var(--danger); }
+.toast-info    { border-left-color: var(--orange); }
+
+.toast-message {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.toast-close {
+  background: none;
+  color: var(--gray-text);
+  font-size: 0.9rem;
+}
+
+.toast-close:hover {
+  color: var(--dark);
+}
+
+/* Slide in from the right */
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* On phones, make toasts use the full width */
+@media (max-width: 480px) {
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    top: 80px;
+  }
+  .toast {
+    min-width: 0;
+    max-width: none;
+  }
+}

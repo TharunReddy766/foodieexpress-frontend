@@ -1,0 +1,44 @@
+/* ============================================
+   SearchBar.css
+   ============================================ */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--gray-bg);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+/* :focus-within = style the box when the input inside it is focused */
+.search-bar:focus-within {
+  border-color: var(--orange);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(255, 107, 26, 0.12);
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--dark);
+}
+
+.search-bar button {
+  padding: 10px 16px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.search-bar button:hover {
+  background: var(--orange-dark);
+}

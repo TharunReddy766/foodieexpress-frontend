@@ -1,0 +1,154 @@
+/* ============================================
+   GLOBAL STYLES - FoodieExpress
+   ============================================ */
+
+/* CSS Variables: define colors once, reuse everywhere.
+   If you want to change the theme later, edit only these lines. */
+:root {
+  --orange: #ff6b1a;
+  --orange-dark: #e65a0c;
+  --orange-light: #fff1e8;
+  --dark: #1e1e2a;
+  --dark-soft: #2d2d3a;
+  --white: #ffffff;
+  --gray-bg: #f7f7f9;
+  --gray-text: #6b6b7b;
+  --border: #e8e8ee;
+  --success: #22a55b;
+  --danger: #e5484d;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.15);
+
+  --radius: 14px;
+  --transition: all 0.3s ease;
+}
+
+/* Reset: remove default browser spacing so layouts are predictable */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--gray-bg);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* A centered container used on every page to keep content aligned */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Reusable buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(255, 107, 26, 0.35);
+}
+
+.btn-primary:hover {
+  background: var(--orange-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--orange);
+  border: 2px solid var(--orange);
+}
+
+.btn-outline:hover {
+  background: var(--orange);
+  color: var(--white);
+}
+
+/* Reusable section heading */
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-title span {
+  color: var(--orange);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--gray-text);
+  margin-bottom: 40px;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+/* Responsive tweak for small screens */
+@media (max-width: 600px) {
+  .section-title {
+    font-size: 1.6rem;
+  }
+  .section {
+    padding: 40px 0;
+  }
+}
+
+
+/* ----- Dark button variant (added in Step 7) ----- */
+.btn-dark {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.btn-dark:hover {
+  background: var(--dark-soft);
+  transform: translateY(-2px);
+}

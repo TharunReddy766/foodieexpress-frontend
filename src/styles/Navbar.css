@@ -1,0 +1,214 @@
+/* ============================================
+   Navbar.css
+   ============================================ */
+
+/* sticky = stays at the top while the page scrolls */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 70px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ----- Logo ----- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark);
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.logo-icon {
+  font-size: 1.6rem;
+}
+
+/* ----- Menu (desktop: one row) ----- */
+.nav-menu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 8px 14px;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--dark-soft);
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--orange);
+  background: var(--orange-light);
+}
+
+/* The class "active" is added by NavLink for the current page */
+.nav-link.active {
+  color: var(--white);
+  background: var(--orange);
+}
+
+.nav-search {
+  max-width: 260px;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-username {
+  font-weight: 500;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* Smaller button variant, used in the navbar */
+.btn-small {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ----- Cart + hamburger ----- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cart-link {
+  position: relative;
+  font-size: 1.5rem;
+  padding: 6px 8px;
+  transition: var(--transition);
+}
+
+.cart-link:hover {
+  transform: scale(1.12);
+}
+
+/* Orange circle with the item count, placed at the top-right of the cart */
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 50px;
+}
+
+/* Hamburger: hidden on desktop, shown on small screens */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  background: none;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 3px;
+  background: var(--dark);
+  border-radius: 3px;
+  transition: var(--transition);
+}
+
+/* Turn the three lines into an X when the menu is open */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ----- Tablet and mobile (900px and below) ----- */
+@media (max-width: 900px) {
+  .hamburger {
+    display: flex;
+  }
+
+  /* The menu becomes a dropdown panel under the navbar */
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    display: none; /* hidden until the "open" class is added */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+  }
+
+  .nav-link {
+    display: block;
+  }
+
+  .nav-search {
+    max-width: none;
+  }
+
+  .nav-user {
+    justify-content: space-between;
+  }
+
+  .nav-menu > .btn {
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo {
+    font-size: 1.25rem;
+  }
+}
